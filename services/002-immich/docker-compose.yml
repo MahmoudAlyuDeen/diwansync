@@ -28,6 +28,11 @@ services:
       REDIS_HOSTNAME: 002-immich-redis
     ports:
       - '8002:2283'
+    # Immich's OAuth discovery against Authelia breaks in IPV6.
+    # Pinning ingress names to the host gateway so they resolve over IPv4.
+    extra_hosts:
+      - "${DOMAIN}:host-gateway"
+      - "auth.${DOMAIN}:host-gateway"
     depends_on:
       - 002-immich-redis
       - 002-immich-postgres
