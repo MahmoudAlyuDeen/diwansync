@@ -54,7 +54,8 @@ ddns.{$DOMAIN} {
 	forward_auth 004-dyngress-authelia:9004 {
 		uri /api/authz/forward-auth
 	}
-	reverse_proxy 004-dyngress-ddns-updater:8000
+	# ddns-updater runs with network_mode: host, reach it via the host gateway on its listening port.
+	reverse_proxy host.docker.internal:8004
 }
 
 auth.{$DOMAIN} {
